@@ -1,14 +1,15 @@
 package com.suciatinovilia.myrestaurantrecyclerview
 
+import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
+import android.widget.Toast.makeText
 import androidx.recyclerview.widget.RecyclerView
 
-@Suppress("DEPRECATION")
 class ListMenuAdapter(private val listMenu: ArrayList<Menu>): RecyclerView.Adapter<ListMenuAdapter.ListViewHolder>() {
 
     override fun onCreateViewHolder(
@@ -28,7 +29,21 @@ class ListMenuAdapter(private val listMenu: ArrayList<Menu>): RecyclerView.Adapt
         holder.tvName.text = name
         holder.tvDescription.text = description
         holder.itemView.setOnClickListener {
-            Toast.makeText(holder.itemView.context, "Menu yang kamu pilih adalah " + listMenu[holder.adapterPosition].name, Toast.LENGTH_SHORT).show()
+            val intent = Intent(
+                holder.itemView.context,
+                DetailActivity::class.java
+            )
+            intent.putExtra(DetailActivity.EXTRA_NAME, name)
+            intent.putExtra(
+                DetailActivity.EXTRA_DESCRIPTION, description
+            )
+            intent.putExtra(
+                DetailActivity.EXTRA_PHOTO, photo
+            )
+            makeText(
+                holder.itemView.context, "Menu yang kamu pilih $name", Toast.LENGTH_SHORT
+            ).show()
+            holder.itemView.context.startActivity(intent)
         }
     }
 
